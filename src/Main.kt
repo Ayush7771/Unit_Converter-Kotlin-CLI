@@ -1,5 +1,3 @@
-import java.util.Locale
-import java.util.Locale.getDefault
 import java.util.Scanner
 
 fun main() {
