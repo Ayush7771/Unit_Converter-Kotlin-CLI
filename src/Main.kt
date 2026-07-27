@@ -1,6 +1,4 @@
-import java.lang.classfile.constantpool.DoubleEntry
-import java.util.Scanner
-import kotlin.concurrent.fixedRateTimer
+import java.util.*
 
 fun main() {
     val scanner = Scanner(System.`in`)
@@ -14,79 +12,191 @@ fun main() {
     )
 
     val lengthHub = listOf(
-        "m", "meter", "meters",
-        "km", "kilometer", "kilometers",
-        "cm", "centimeter", "centimeters",
-        "mm", "millimeter", "millimeters",
-        "mi", "mile", "miles",
-        "yd", "yard", "yards",
-        "ft", "foot", "feet",
-        "in", "inch", "inches"
+        listOf("m", "meter", "meters"),
+        listOf("km", "kilometer", "kilometers"),
+        listOf("cm", "centimeter", "centimeters"),
+        listOf("mm", "millimeter", "millimeters"),
+        listOf("mi", "mile", "miles"),
+        listOf("yd", "yard", "yards"),
+        listOf("ft", "foot", "feet"),
+        listOf("in", "inch", "inches")
     )
 
     while (true) {
         print("Enter what you want to convert (or exit): ")
+        try {
 
-        val firstInput = scanner.next()
-        if (firstInput == "exit") break
 
-        val quantity = firstInput.toDouble()
-        val input = scanner.next().lowercase()
-        val to = scanner.next()
-        val output = scanner.next().lowercase()
-        val converter = Converter(quantity)
-        var inputform = "???"
-        var outputform = "???"
+            val firstInput = scanner.next()
+            if (firstInput == "exit") break
 
-        when {
-            massHub[0].contains(input) -> {
-                converter.g2g(); inputform = if (quantity == 1.0) massHub[0][1] else massHub[0][2]
+            val quantity = firstInput.toDouble()
+            val input = scanner.next().lowercase()
+            val to = scanner.next()
+            val output = scanner.next().lowercase()
+            val converter = Converter(quantity)
+            var inputform = "???"
+            var outputform = "???"
+            var inputFormPluralVersion = "???"
+            var outputFormPluralVersion = "???"
+
+            when {
+                massHub[0].contains(input) -> {
+                    converter.g2g();
+                    inputform = if (quantity == 1.0) massHub[0][1] else massHub[0][2];
+                    inputFormPluralVersion = massHub[0][2]
+                }
+
+                massHub[1].contains(input) -> {
+                    converter.kg2g(); inputform = if (quantity == 1.0) massHub[1][1] else massHub[1][2]
+                    inputFormPluralVersion = massHub[1][2]
+                }
+
+                massHub[2].contains(input) -> {
+                    converter.mg2g(); inputform = if (quantity == 1.0) massHub[2][1] else massHub[2][2]
+                    inputFormPluralVersion = massHub[2][2]
+                }
+
+                massHub[3].contains(input) -> {
+                    converter.p2g(); inputform = if (quantity == 1.0) massHub[3][1] else massHub[3][2]
+                    inputFormPluralVersion = massHub[3][2]
+                }
+
+                massHub[4].contains(input) -> {
+                    converter.o2g(); inputform = if (quantity == 1.0) massHub[4][1] else massHub[4][2]
+                    inputFormPluralVersion = massHub[4][2]
+                }
+
+                lengthHub[0].contains(input) -> {
+                    converter.m2m(); inputform = if (quantity == 1.0) lengthHub[0][1] else lengthHub[0][2]
+                    inputFormPluralVersion = lengthHub[0][2]
+                }
+
+                lengthHub[1].contains(input) -> {
+                    converter.km2m(); inputform = if (quantity == 1.0) lengthHub[1][1] else lengthHub[1][2]
+                    inputFormPluralVersion = lengthHub[1][2]
+                }
+
+                lengthHub[2].contains(input) -> {
+                    converter.cm2m(); inputform = if (quantity == 1.0) lengthHub[2][1] else lengthHub[2][2]
+                    inputFormPluralVersion = lengthHub[2][2]
+                }
+
+                lengthHub[3].contains(input) -> {
+                    converter.mm2m(); inputform = if (quantity == 1.0) lengthHub[3][1] else lengthHub[3][2]
+                    inputFormPluralVersion = lengthHub[3][2]
+
+                }
+
+
+                lengthHub[4].contains(input) -> {
+                    converter.mile2m(); inputform = if (quantity == 1.0) lengthHub[4][1] else lengthHub[4][2]
+                    inputFormPluralVersion = lengthHub[4][2]
+                }
+
+                lengthHub[5].contains(input) -> {
+                    converter.y2m(); inputform = if (quantity == 1.0) lengthHub[5][1] else lengthHub[5][2]
+                    inputFormPluralVersion = lengthHub[5][2]
+                }
+
+                lengthHub[6].contains(input) -> {
+                    converter.f2m(); inputform = if (quantity == 1.0) lengthHub[6][1] else lengthHub[6][2]
+                    inputFormPluralVersion = lengthHub[6][2]
+                }
+
+                lengthHub[7].contains(input) -> {
+                    converter.i2m(); inputform = if (quantity == 1.0) lengthHub[7][1] else lengthHub[7][2]
+                    inputFormPluralVersion = lengthHub[7][2]
+                }
             }
 
-            massHub[1].contains(input) -> {
-                converter.kg2g(); inputform = if (quantity == 1.0) massHub[1][1] else massHub[1][2]
+            when {
+                massHub[0].contains(output) -> {
+                    outputform = if (converter.grams == 1.0) massHub[0][1] else massHub[0][2]
+                    outputFormPluralVersion = massHub[0][2]
+                }
+
+                massHub[1].contains(output) -> {
+                    converter.g2kg(); outputform = if (converter.grams == 1.0) massHub[1][1] else massHub[1][2]
+                    outputFormPluralVersion = massHub[1][2]
+                }
+
+                massHub[2].contains(output) -> {
+                    converter.g2mg(); outputform = if (converter.grams == 1.0) massHub[2][1] else massHub[2][2]
+                    outputFormPluralVersion = massHub[2][2]
+                }
+
+                massHub[3].contains(output) -> {
+                    converter.g2p(); outputform = if (converter.grams == 1.0) massHub[3][1] else massHub[3][2]
+                    outputFormPluralVersion = massHub[3][2]
+                }
+
+                massHub[4].contains(output) -> {
+                    converter.g2o(); outputform = if (converter.grams == 1.0) massHub[4][1] else massHub[4][2]
+                    outputFormPluralVersion = massHub[4][2]
+                }
+
+                lengthHub[0].contains(output) -> {
+                    outputform = if (converter.meters == 1.0) lengthHub[0][1] else lengthHub[0][2]
+                    outputFormPluralVersion = lengthHub[0][2]
+                }
+
+                lengthHub[1].contains(output) -> {
+                    converter.m2km(); outputform = if (converter.meters == 1.0) lengthHub[1][1] else lengthHub[1][2]
+                    outputFormPluralVersion = lengthHub[1][2]
+                }
+
+                lengthHub[2].contains(output) -> {
+                    converter.m2cm(); outputform = if (converter.meters == 1.0) lengthHub[2][1] else lengthHub[2][2]
+                     outputFormPluralVersion = lengthHub[2][2]
+                }
+
+                lengthHub[3].contains(output) -> {
+                    converter.m2mm(); outputform = if (converter.meters == 1.0) lengthHub[3][1] else lengthHub[3][2]
+                     outputFormPluralVersion = lengthHub[3][2]
+                }
+
+                lengthHub[4].contains(output) -> {
+                    converter.m2mile(); outputform = if (converter.meters == 1.0) lengthHub[4][1] else lengthHub[4][2]
+                     outputFormPluralVersion = lengthHub[4][2]
+                }
+
+                lengthHub[5].contains(output) -> {
+                    converter.m2y(); outputform = if (converter.meters == 1.0) lengthHub[5][1] else lengthHub[5][2]
+                     outputFormPluralVersion = lengthHub[5][2]
+                }
+
+                lengthHub[6].contains(output) -> {
+                    converter.m2f(); outputform = if (converter.meters == 1.0) lengthHub[6][1] else lengthHub[6][2]
+                     outputFormPluralVersion = lengthHub[6][2]
+                }
+
+                lengthHub[7].contains(output) -> {
+                    converter.m2i(); outputform = if (converter.meters == 1.0) lengthHub[7][1] else lengthHub[7][2]
+                     outputFormPluralVersion = lengthHub[7][2]
+                }
+
             }
 
-            massHub[2].contains(input) -> {
-                converter.mg2g(); inputform = if (quantity == 1.0) massHub[2][1] else massHub[2][2]
-            }
+            println(
+                when {
 
-            massHub[3].contains(input) -> {
-                converter.p2g(); inputform = if (quantity == 1.0) massHub[3][1] else massHub[3][2]
-            }
+                    massHub.flatten().contains(input) && massHub.flatten()
+                        .contains(output) -> "$quantity $inputform is ${converter.grams} $outputform"
 
-            massHub[4].contains(input) -> {
-                converter.o2g(); inputform = if (quantity == 1.0) massHub[4][1] else massHub[4][2]
-            }
+                    lengthHub.flatten().contains(input) && lengthHub.flatten()
+                        .contains(output) -> "$quantity $inputform is ${converter.meters} $outputform"
+
+
+                    else -> "Conversion from $inputFormPluralVersion to $outputFormPluralVersion is impossible"
+                }
+            )
+            println()
+
+        } catch (e: Exception) {
+            println("Conversion from ??? to ??? is impossible")
+            println()
         }
-        when {
-            massHub[0].contains(output) -> {
-                outputform = if (converter.grams == 1.0) massHub[0][1] else massHub[0][2]
-            }
-
-            massHub[1].contains(output) -> {
-                converter.g2kg(); outputform = if (converter.grams == 1.0) massHub[1][1] else massHub[1][2]
-            }
-
-            massHub[2].contains(output) -> {
-                converter.g2mg(); outputform = if (converter.grams == 1.0) massHub[2][1] else massHub[2][2]
-            }
-
-            massHub[3].contains(output) -> {
-                converter.g2p(); outputform = if (converter.grams == 1.0) massHub[3][1] else massHub[3][2]
-            }
-
-            massHub[4].contains(output) -> {
-                converter.g2o(); outputform = if (converter.grams == 1.0) massHub[4][1] else massHub[4][2]
-            }
-        }
-        println(
-            if (inputform == "???" || outputform == "???") {
-                "Conversion from $inputform to $outputform is impossible"
-            } else "$quantity $inputform is ${converter.grams} $outputform"
-        )
-        println()
-
     }
 }
 
@@ -192,7 +302,7 @@ class Converter(val quantity: Double) {
     //Meters to Length Units
 
     fun m2km(): Double {
-        meters *= (1 / 1000)
+        meters *= 0.001
         return meters
     }
 
@@ -227,18 +337,3 @@ class Converter(val quantity: Double) {
     }
 }
 
-/*One meter equals 1 meter.
-
-One kilometer equals 1000 meters.
-
-One centimeter equals 0.01 meters.
-
-One millimeter equals 0.001 meters.
-
-One mile equals 1609.35 meters.
-
-One yard equals 0.9144 meters.
-
-One foot equals 0.3048 meters.
-
-One inch equals 0.0254 meters.*/
