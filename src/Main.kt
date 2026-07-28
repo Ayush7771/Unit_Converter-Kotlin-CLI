@@ -4,19 +4,26 @@ fun main(){
     val scanner = Scanner(System.`in`)
     while (true){
         print("Enter what you want to convert (or exit): ")
-        val quantity = scanner.next()
+        val quantityOrExit = scanner.next()
 
-        if (quantity == "exit") break else quantity.toDouble()
+        if (quantityOrExit == "exit") break else quantityOrExit.toDouble()
+        val quantity = quantityOrExit.toDouble()
         val inputUnit = scanner.next()
         val to = scanner.next()
         val outputUnit = scanner.next()
 
-        var inputForm = Unit.REF
-        var outputForm = Unit.REF
+        var inputForm = Unit.DEFAULT
+        var outputForm = Unit.DEFAULT
 
         for (i in Unit.entries){
             if (listOf(i.short, i.singular, i.plural).contains(inputUnit)) inputForm = i
             if (listOf(i.short, i.singular, i.plural).contains(outputUnit)) outputForm = i
+        }
+
+        if (inputForm.type == outputForm.type){
+            println(
+                "$quantity ${if (quantity == 1.0) inputForm.singular else inputForm.plural} is ${(quantity * inputForm.value) / outputForm.value}"
+            )
         }
 
 
@@ -24,7 +31,7 @@ fun main(){
 }
 
 enum class Unit(val short : String, val singular : String, val plural : String, val value : Double, val type : String){
-    REF("???", "???", "???", 1.0, "length"),
+    DEFAULT("???", "???", "???", 1.0, "default"),
 
     //Mass Hub
     GRAM("g", "gram", "grams",1.0,"mass"),
