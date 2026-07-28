@@ -1,16 +1,19 @@
-import java.util.Scanner
+
+import java.util.*
 
 fun main(){
     val scanner = Scanner(System.`in`)
     while (true){
         print("Enter what you want to convert (or exit): ")
-        val quantityOrExit = scanner.next()
+        val quantityOrExit = scanner.next().lowercase()
 
-        if (quantityOrExit == "exit") break else quantityOrExit.toDouble()
+
+        if (quantityOrExit == "exit") break
+
         val quantity = quantityOrExit.toDouble()
-        val inputUnit = scanner.next()
+        val inputUnit = scanner.next().lowercase()
         val to = scanner.next()
-        val outputUnit = scanner.next()
+        val outputUnit = scanner.next().lowercase()
 
         var inputForm = Unit.DEFAULT
         var outputForm = Unit.DEFAULT
@@ -20,10 +23,16 @@ fun main(){
             if (listOf(i.short, i.singular, i.plural).contains(outputUnit)) outputForm = i
         }
 
-        if (inputForm.type == outputForm.type){
+        if (inputForm != Unit.DEFAULT && outputForm != Unit.DEFAULT && inputForm.type == outputForm.type){
+            val isQuantitySingular = (quantity == 1.0)
+            val result = (quantity * inputForm.value) / outputForm.value
+            val isResultSingular = (result == 1.0)
+
             println(
-                "$quantity ${if (quantity == 1.0) inputForm.singular else inputForm.plural} is ${(quantity * inputForm.value) / outputForm.value}"
+                "$quantity ${if (isQuantitySingular) inputForm.singular else inputForm.plural} is $result ${if (isResultSingular) outputForm.singular else outputForm.plural}\n"
             )
+        } else{
+            println("Conversion from ${inputForm.plural} to ${outputForm.plural} is impossible\n")
         }
 
 
