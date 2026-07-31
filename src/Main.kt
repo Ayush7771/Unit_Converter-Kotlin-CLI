@@ -1,5 +1,5 @@
+//package converter
 import java.util.*
-
 
 fun main() {
     val scanner = Scanner(System.`in`)
@@ -13,9 +13,22 @@ fun main() {
 
 
             val sat = scanner.nextLine().trim().split(" ")
-            val inputUnit = if (sat.size == 3) sat[0].lowercase() else sat[0].lowercase() + " " + sat[1]
+
+            val inputUnit = if (sat.size == 3) {
+                sat[0].lowercase()
+            } else {
+                if (sat[1].lowercase() == "to" || sat[1].lowercase() == "in") sat[0].lowercase()
+                else sat[0].lowercase() + " ${sat[1].lowercase().replaceFirstChar { it.uppercase() }}"
+            }
+
             val to = if (sat.size == 3) sat[1].lowercase() else sat[2].lowercase()
-            val outputUnit = if (sat.size == 3) sat[2].lowercase() else sat[3].lowercase()
+
+            val outputUnit = if (sat.size == 3) {
+                sat[2].lowercase()
+            } else if(sat.size == 4) {
+                if (sat[1] == "to" || sat[1] == "in") sat[2].lowercase() + " ${sat[3].lowercase().replaceFirstChar { it.uppercase() }}"
+                else sat[3].lowercase()
+            } else sat[sat.lastIndex - 1].lowercase() + " ${sat.last().lowercase().replaceFirstChar { it.uppercase() }}"
 
 
             var inputForm = Unit.DEFAULT
@@ -192,5 +205,3 @@ enum class Temperature(
         return (kelvin * 9.0 / 5.0) - 459.67
     }
 }
-
-
